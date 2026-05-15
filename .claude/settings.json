@@ -1,0 +1,33 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "command": "python .claude/hooks/delivery-check.py track-changes",
+        "timeout": 5000
+      },
+      {
+        "matcher": "Bash",
+        "command": "python .claude/hooks/delivery-check.py track-verify {{toolInput.command}}",
+        "timeout": 5000
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": ".*",
+        "command": "python .claude/hooks/delivery-check.py check",
+        "timeout": 10000
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import docx; print\\('python-docx available'\\)\")",
+      "Bash(pip install:*)",
+      "Bash(pip3 install:*)",
+      "Bash(python -m pip install python-docx)",
+      "Bash(python extract_docx.py)",
+      "Bash(python \"f:/TRAE/cc startup/cc start/extract_docx.py\")"
+    ]
+  }
+}
